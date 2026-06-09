@@ -76,31 +76,4 @@ document.addEventListener('DOMContentLoaded', () => {
         yearSpan.textContent = new Date().getFullYear();
     }
 
-    // 6. Contact Form Submission (Prevent Default for demo purposes)
-    const contactForm = document.getElementById('contactForm');
-    if(contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const submitBtn = document.getElementById('submitButton');
-            const originalText = submitBtn.textContent;
-            
-            submitBtn.textContent = 'Sending...';
-            submitBtn.disabled = true;
-
-            // Simulate an API call
-            setTimeout(() => {
-                submitBtn.textContent = 'Message Sent!';
-                submitBtn.classList.remove('btn-primary-custom');
-                submitBtn.classList.add('btn-success');
-                contactForm.reset();
-                
-                setTimeout(() => {
-                    submitBtn.textContent = originalText;
-                    submitBtn.classList.remove('btn-success');
-                    submitBtn.classList.add('btn-primary-custom');
-                    submitBtn.disabled = false;
-                }, 3000);
-            }, 1500);
-        });
-    }
 });
